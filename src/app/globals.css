@@ -1,26 +1,21 @@
-@import "tailwindcss";
+/* src/app/globals.css */
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "tailwindcss"; /* This is the primary import for Tailwind CSS v4 */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* 
+  Remove these lines if they exist, as they cause the "Package path ./base is not exported" error:
+  @import 'tailwindcss/base'; 
+  @import 'tailwindcss/components';
+  @import 'tailwindcss/utilities';
+*/
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Your custom body styles or other global base styles can go here AFTER the Tailwind import */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* As you had before */
+  /* Any other global body defaults */
 }
+
+/* You can add other global styles or custom base layers here if absolutely necessary,
+   but try to rely on Tailwind utilities and components as much as possible. */
