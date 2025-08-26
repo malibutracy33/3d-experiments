@@ -1,18 +1,20 @@
-// tailwind.config.ts
-import type { Config } from "tailwindcss";
+import type { NextConfig } from "next";
 
-export default {
-  content: [
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    // Add other paths if you have them, e.g., './src/pages/**/*.{js,ts,jsx,tsx,mdx}'
-  ],
-  theme: {
-    extend: {
-      // Your theme extensions here
-    },
+const nextConfig: NextConfig = {
+  webpack: (config) => {
+    config.module = config.module || {};
+    config.module.rules = config.module.rules || [];
+
+    config.module.rules.push({
+      test: /\.(glsl|vs|fs|vert|frag)$/,
+      exclude: /node_modules/,
+      use: {
+        loader: "raw-loader",
+      },
+    });
+
+    return config;
   },
-  plugins: [
-    // Any Tailwind plugins you might use
-  ],
-} satisfies Config; // `satisfies Config` provides type checking from Tailwind.
+};
+
+export default nextConfig;

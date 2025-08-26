@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Remove all the webpack configuration - you don't need it anymore
 };
 
 export default nextConfig;

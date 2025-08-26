@@ -1,21 +1,31 @@
 /* src/app/globals.css */
 
-@import "tailwindcss"; /* This is the primary import for Tailwind CSS v4 */
+@import "tailwindcss";
 
-/* 
-  Remove these lines if they exist, as they cause the "Package path ./base is not exported" error:
-  @import 'tailwindcss/base'; 
-  @import 'tailwindcss/components';
-  @import 'tailwindcss/utilities';
-*/
-
-/* Your custom body styles or other global base styles can go here AFTER the Tailwind import */
 body {
   margin: 0;
   padding: 0;
-  overflow: hidden; /* As you had before */
-  /* Any other global body defaults */
+  /* overflow: hidden; */
+}
+svg.morphAlphabet {
+  width: 500px;
 }
 
-/* You can add other global styles or custom base layers here if absolutely necessary,
-   but try to rely on Tailwind utilities and components as much as possible. */
+svg.numberAnimation {
+  width: 500px;
+}
+
+svg.numberAnimation path {
+  display: none;
+}
+
+.blur-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  backdrop-filter: blur(5px);
+  pointer-events: none;
+  z-index: 1000;
+}
