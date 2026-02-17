@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AQUARIUM e.V. Website
 
-## Getting Started
+Event calendar and information website for Aquarium e.V. cultural venue in Leipzig.
 
-First, run the development server:
+## Setup
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Updating Events
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Events are managed via Google Sheets:
 
-## Learn More
+- Event data is pulled from a shared Google Sheet
+- Changes to the sheet appear on the website automatically
+- Make sure poster images in Google Drive are set to "Anyone with the link can view"
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Add these environment variables in your hosting platform's settings:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `GOOGLE_SHEET_ID` → Your sheet ID
+- `GOOGLE_SHEET_GID` → Your GID
 
-## Deploy on Vercel
+```bash
+npm run build
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Deploy to Vercel or any Next.js hosting platform.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Tech Stack
+
+- Next.js 16.1
+- TypeScript
+- Tailwind CSS
+- Three.js (animated background with custom vertex shader)
+- Framer Motion (animations)
+- AI (utilized for code assistance)
+
+## Project Structure
+
+```
+app/                          # Main application routes and global configurations
+├── api/                      # Backend API endpoints
+│   └── events/               # Handles event-related data operations
+├── datenschutz/              # Privacy Policy page
+├── impressum/                # Imprint (Legal Notice) page
+├── test/                     # Development/testing routes or examples
+├── globals.css               # Global stylesheets
+├── layout.tsx                # Defines the main application layout
+└── page.tsx                  # The main entry page for the application
+
+components/                   # Reusable UI components
+├── NewWavesBG.tsx            # Animated background component
+├── WaveBackground.tsx        # Base component for wave animations
+└── ui/                       # Specific UI elements (tables, modals, links)
+
+lib/                          # Utility functions and type definitions
+├── types.ts                  # Shared TypeScript type definitions
+└── utils.ts                  # General utility functions
+```
+
+## Contact
+
+For questions about the website, contact: kontakt@aquarium.is
