@@ -1,69 +1,87 @@
-# AQUARIUM e.V. Website
+Exploring different effects in a Next.js app —
+Switching between pages powered by Three.js/WebGL and others using pure CSS or SVG animations
 
-Event calendar and information website for Aquarium e.V. cultural venue in Leipzig.
+An interactive multi-page WebGL project built with Next.js, Tailwind, React Three Fiber, and custom GLSL shaders.
 
-## Setup
+This project explores procedural noise, fragment and vertex shaders, grain effects, 3D animation, and interactive elements — all rendered inside a fullscreen WebGL canvas with dynamic route-based scene switching.
 
-```bash
+Overview
+
+This application renders a single persistent Three.js canvas and dynamically switches shader effects and 3D scenes based on the current route.
+
+Each subpage represents a different visual experiment
+
+The architecture allows clean separation of effects while maintaining a single WebGL context for performance and scalability.
+
+What This Project Demonstrates
+
+Custom GLSL vertex & fragment shaders
+Procedural noise functions
+Animated uniforms (uTime)
+Texture UV displacement
+Shader-based grain rendering
+React Three Fiber Scene Management
+Route-based effect switching
+Dynamic client-only rendering with next/dynamic
+Suspense-based lazy loading
+Custom SVG animation hook for handling multiple animations
+
+Architecture
+Single Persistent Canvas
+A fullscreen <Canvas> is mounted once and switches content depending on the current route using usePathname().
+
+This approach:
+
+Prevents WebGL reinitialization
+Improves performance
+Keeps scene logic modular
+Makes adding new effects simple
+Client-Side Rendering
+Three.js runs client-side only to avoid SSR conflicts:
+const Scene = dynamic(() => import("@/app/components/Scene"), {
+ssr: false,
+});
+
+This ensures WebGL is initialized only in the browser.
+
+🧪 Tech Stack
+
+Next.js
+React
+TypeScript
+Three.js
+@react-three/fiber
+GLSL
+TailwindCSS
+
+Purpose
+
+This project was built to:
+
+Deepen understanding of GLSL shaders
+Explore procedural animation techniques
+Practice integrating Three.js inside a Next.js environment
+Experiment with interactive WebGL interfaces
+Build a modular and scalable shader system
+
+Possible Improvements
+
+Post-processing effects (Bloom, RGB shift, etc.)
+Real-time shader controls (GUI)
+Performance optimizations
+Additional vertex displacement experiments
+More interactive 3D elements
+Mobile interaction refinement
+
+📦 Installation
+git clone https://github.com/malibuta/your-repo.git
+cd your-repo
 npm install
 npm run dev
-```
 
-Open [http://localhost:3000](http://localhost:3000)
+Then visit:
+http://localhost:3000/shader-one
 
-## Updating Events
-
-Events are managed via Google Sheets:
-
-- Event data is pulled from a shared Google Sheet
-- Changes to the sheet appear on the website automatically
-- Make sure poster images in Google Drive are set to "Anyone with the link can view"
-
-## Deployment
-
-Add these environment variables in your hosting platform's settings:
-
-- `GOOGLE_SHEET_ID` → Your sheet ID
-- `GOOGLE_SHEET_GID` → Your GID
-
-```bash
-npm run build
-```
-
-Deploy to Vercel or any Next.js hosting platform.
-
-## Tech Stack
-
-- Next.js 16.1
-- TypeScript
-- Tailwind CSS
-- Three.js (animated background with custom vertex shader)
-- Framer Motion (animations)
-- AI (utilized for code assistance)
-
-## Project Structure
-
-```
-app/                          # Main application routes and global configurations
-├── api/                      # Backend API endpoints
-│   └── events/               # Handles event-related data operations
-├── datenschutz/              # Privacy Policy page
-├── impressum/                # Imprint (Legal Notice) page
-├── test/                     # Development/testing routes or examples
-├── globals.css               # Global stylesheets
-├── layout.tsx                # Defines the main application layout
-└── page.tsx                  # The main entry page for the application
-
-components/                   # Reusable UI components
-├── NewWavesBG.tsx            # Animated background component
-├── WaveBackground.tsx        # Base component for wave animations
-└── ui/                       # Specific UI elements (tables, modals, links)
-
-lib/                          # Utility functions and type definitions
-├── types.ts                  # Shared TypeScript type definitions
-└── utils.ts                  # General utility functions
-```
-
-## Contact
-
-For questions about the website, contact: kontakt@aquarium.is
+Author
+malibutracy33
+Frontend Developer focused on interactive UI, WebGL, and modern frontend architecture.
