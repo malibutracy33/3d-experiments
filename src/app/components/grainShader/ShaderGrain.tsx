@@ -1,4 +1,7 @@
 "use client";
+// random() and noise() based on Morgan McGuire @morgan3d
+// https://www.shadertoy.com/view/4dS3Wd
+// Via The Book of Shaders - thebookofshaders.com
 
 import React, { useRef, useMemo, useEffect } from "react";
 import { useFrame, useLoader, useThree } from "@react-three/fiber";

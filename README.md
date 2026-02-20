@@ -1,87 +1,81 @@
-Exploring different effects in a Next.js app —
-Switching between pages powered by Three.js/WebGL and others using pure CSS or SVG animations
+# 3D Experiments
 
-An interactive multi-page WebGL project built with Next.js, Tailwind, React Three Fiber, and custom GLSL shaders.
+A collection of Three.js and GLSL experiments built while learning WebGL — shader effects, interactive 3D geometry, and SVG animations, all tied together with a custom routing architecture that seamlessly switches between WebGL and non-WebGL pages.
 
-This project explores procedural noise, fragment and vertex shaders, grain effects, 3D animation, and interactive elements — all rendered inside a fullscreen WebGL canvas with dynamic route-based scene switching.
+---
 
-Overview
+## Experiments
 
-This application renders a single persistent Three.js canvas and dynamically switches shader effects and 3D scenes based on the current route.
+| Route                 | Effect                                                   |
+| --------------------- | -------------------------------------------------------- |
+| `/shader-one`         | Simplex noise image displacement                         |
+| `/shader-two`         | 2D value noise displacement                              |
+| `/shader-three`       | Value noise texture distortion                           |
+| `/shader-grain`       | Film grain overlay                                       |
+| `/sphere-interactive` | Mouse-reactive Perlin noise sphere with velocity damping |
+| `/sphere-movement`    | Rotating sphere with Lambertian diffuse shading          |
+| `/number-animation`   | SVG path animation — adapted from Oliver Larose          |
+| `/letter-animation`   | SVG path animation — extended from `/number-animation`   |
 
-Each subpage represents a different visual experiment
+---
 
-The architecture allows clean separation of effects while maintaining a single WebGL context for performance and scalability.
+## Architecture
 
-What This Project Demonstrates
+A single persistent `<Canvas>` lives in `SceneWrapper`, mounted once in the root layout so it's never torn down between navigations. `Scene.tsx` reads the current route via `usePathname()` and returns the matching effect — keeping WebGL reinitialization off the table entirely.
 
-Custom GLSL vertex & fragment shaders
-Procedural noise functions
-Animated uniforms (uTime)
-Texture UV displacement
-Shader-based grain rendering
-React Three Fiber Scene Management
-Route-based effect switching
-Dynamic client-only rendering with next/dynamic
-Suspense-based lazy loading
-Custom SVG animation hook for handling multiple animations
+```ts
+// SceneWrapper.tsx — loaded once in layout.tsx
+const Scene = dynamic(() => import("@/app/components/Scene"), { ssr: false });
 
-Architecture
-Single Persistent Canvas
-A fullscreen <Canvas> is mounted once and switches content depending on the current route using usePathname().
+// Scene.tsx — switches effect based on route
+const getCurrentEffect = () => {
+  switch (pathname) {
+    case "/shader-one": return <ShaderOne ... />;
+    case "/sphere-interactive": return <InteractiveSphere />;
+    // ...
+  }
+};
+```
 
-This approach:
+Routes like `/number-animation` and `/letter-animation` render no canvas effect — the `<Canvas>` is still present but returns `null`, while the SVG animation renders in the HTML layer above it. Getting that transition to work without breaking was the main routing challenge.
 
-Prevents WebGL reinitialization
-Improves performance
-Keeps scene logic modular
-Makes adding new effects simple
-Client-Side Rendering
-Three.js runs client-side only to avoid SSR conflicts:
-const Scene = dynamic(() => import("@/app/components/Scene"), {
-ssr: false,
-});
+---
 
-This ensures WebGL is initialized only in the browser.
+## Stack
 
-🧪 Tech Stack
+`Next.js` · `TypeScript` · `Three.js` · `@react-three/fiber` · `@react-three/drei` · `GLSL` · `TailwindCSS`
 
-Next.js
-React
-TypeScript
-Three.js
-@react-three/fiber
-GLSL
-TailwindCSS
+---
 
-Purpose
+## Installation
 
-This project was built to:
-
-Deepen understanding of GLSL shaders
-Explore procedural animation techniques
-Practice integrating Three.js inside a Next.js environment
-Experiment with interactive WebGL interfaces
-Build a modular and scalable shader system
-
-Possible Improvements
-
-Post-processing effects (Bloom, RGB shift, etc.)
-Real-time shader controls (GUI)
-Performance optimizations
-Additional vertex displacement experiments
-More interactive 3D elements
-Mobile interaction refinement
-
-📦 Installation
+```bash
 git clone https://github.com/malibuta/your-repo.git
 cd your-repo
 npm install
 npm run dev
+```
 
-Then visit:
-http://localhost:3000/shader-one
+---
 
-Author
-malibutracy33
-Frontend Developer focused on interactive UI, WebGL, and modern frontend architecture.
+## References & Credits
+
+| Shader         | Algorithm                                 | Author                   | Source                                                      |
+| -------------- | ----------------------------------------- | ------------------------ | ----------------------------------------------------------- |
+| ShaderOne      | 3D Simplex Noise (`snoise`)               | Ian McEwan, Ashima Arts  | [webgl-noise](https://github.com/ashima/webgl-noise)        |
+| ShaderTwo      | 2D Value Noise + displacement             | Morgan McGuire @morgan3d | [Shadertoy](https://www.shadertoy.com/view/4dS3Wd)          |
+| ShaderThree    | 2D Value Noise + displacement             | Morgan McGuire @morgan3d | [Shadertoy](https://www.shadertoy.com/view/4dS3Wd)          |
+| ShaderGrain    | `random()` hash function                  | Morgan McGuire @morgan3d | [Shadertoy](https://www.shadertoy.com/view/4dS3Wd)          |
+| ShaderOverlay  | UV-space box logic                        | Original                 | —                                                           |
+| SphereMesh     | Classic Perlin Noise (`cnoise`, `pnoise`) | Stefan Gustavson         | [webgl-noise](https://github.com/stegu/webgl-noise)         |
+| SphereMesh     | `hsl2rgb`                                 | Inigo Quilez             | [iquilezles.org](https://iquilezles.org/articles/palettes/) |
+| RotatingSphere | Lambertian diffuse                        | Standard graphics math   | —                                                           |
+
+- [The Book of Shaders](https://thebookofshaders.com/) — Patricio Gonzalez Vivo & Jen Lowe
+- [Inigo Quilez](https://iquilezles.org/)
+- [webgl-noise (Ashima Arts)](https://github.com/ashima/webgl-noise)
+- [webgl-noise (stegu)](https://github.com/stegu/webgl-noise)
+
+---
+
+**malibutracy33** — frontend developer learning in public.

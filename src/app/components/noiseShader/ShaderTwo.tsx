@@ -1,3 +1,8 @@
+// 2D Value Noise displacement shader
+// random() and noise() based on Morgan McGuire @morgan3d
+// https://www.shadertoy.com/view/4dS3Wd
+// Via The Book of Shaders - Patricio Gonzalez Vivo & Jen Lowe
+// https://thebookofshaders.com/11/
 "use client";
 
 import React, { useRef, useMemo, useEffect } from "react";
@@ -126,7 +131,7 @@ const ShaderTwo: React.FC<ShaderTwoProps> = ({
     const handleResize = () => {
       shaderMaterial.uniforms.u_resolution.value.set(
         window.innerWidth,
-        window.innerHeight
+        window.innerHeight,
       );
     };
 

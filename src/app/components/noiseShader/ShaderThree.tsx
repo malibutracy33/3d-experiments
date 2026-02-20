@@ -1,3 +1,9 @@
+// 2D Value Noise texture displacement shader
+// random() and noise() based on Morgan McGuire @morgan3d
+// https://www.shadertoy.com/view/4dS3Wd
+// Via The Book of Shaders - Patricio Gonzalez Vivo & Jen Lowe
+// https://thebookofshaders.com/11/
+
 "use client";
 
 import React, { useRef, useMemo } from "react";
@@ -88,7 +94,7 @@ const ShaderThree: React.FC<ShaderThreeProps> = ({
         value: new THREE.Vector2(window.innerWidth, window.innerHeight),
       },
     }),
-    [texture]
+    [texture],
   );
 
   useFrame((state) => {

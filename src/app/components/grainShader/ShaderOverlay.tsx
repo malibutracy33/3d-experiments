@@ -1,3 +1,5 @@
+// UV-space box overlay shader
+// Original implementation - no external algorithms used
 "use client";
 
 import React, { useRef, useMemo, useEffect } from "react";
